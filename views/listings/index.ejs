@@ -1,0 +1,195 @@
+<% layout("layouts/boilerplate") %>
+<!-- 🏡 Listings -->
+
+<div class="filter-main">
+
+    <!-- FILTER SLIDER -->
+    <div class="filter-container">
+
+        <button class="scroll-btn left" id="leftBtn" type="button">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="filters" id="filters">
+
+            <div class="filter">
+                <i class="bi bi-fire"></i>
+                <p>Trending</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-house-heart"></i>
+                <p>Farms</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-tree"></i>
+                <p>National Parks</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-water"></i>
+                <p>Lakefront</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-umbrella"></i>
+                <p>Beachfront</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-house"></i>
+                <p>Cabins</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-snow"></i>
+                <p>Arctic</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-buildings"></i>
+                <p>Iconic Cities</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-palette"></i>
+                <p>Design</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-gem"></i>
+                <p>Luxury</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-camera"></i>
+                <p>Scenic Views</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-lightning-charge"></i>
+                <p>Off-grid</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-tent"></i>
+                <p>Camping</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-p-circle"></i>
+                <p>Parking</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-buildings-fill"></i>
+                <p>Skyline Views</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-flower1"></i>
+                <p>Gardens</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-cup-hot"></i>
+                <p>Bed & Breakfast</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-stars"></i>
+                <p>OMG!</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-sun"></i>
+                <p>Desert</p>
+            </div>
+
+            <div class="filter">
+                <i class="bi bi-compass"></i>
+                <p>Adventure</p>
+            </div>
+
+        </div>
+
+        <button class="scroll-btn right" id="rightBtn" type="button">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <!-- TAX TOGGLE -->
+    <!-- <div class="tax-toggle">
+
+        <label for="taxSwitch">
+            Display total before taxes
+        </label>
+
+        <label class="switch">
+            <input type="switch" id="taxSwitch">
+            <span class="slider"></span>
+        </label>
+
+    </div> -->
+<div class="form-check form-switch">
+  <input
+    class="form-check-input"
+    type="checkbox"
+    role="switch"
+    id="switchMdLabel"
+  >
+  <label class="form-check-label" for="switchMdLabel">
+ Display Tax Details
+  </label>
+</div>
+
+</div>
+
+
+<div class="container my-5">
+  <div class="row g-4">
+
+    <% for (let i = 0; i < listings.length; i++) { %>
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card listing-card">
+
+          <!-- Image -->
+          <div class="position-relative">
+            <img
+              src="<%= listings[i].image.url %>"
+              class="card-img-top listing-img"
+              alt="<%= listings[i].title %>"
+            >
+
+            <!-- Heart Icon -->
+            <i class="bi bi-heart position-absolute top-0 end-0 m-3 fs-4 text-white"></i>
+          </div>
+
+          <!-- Content -->
+          <div class="card-body">
+            <h6 class="mb-1 fw-semibold text-truncate">
+              <%= listings[i].location %>, <%= listings[i].country %>
+            </h6>
+
+            <p class="text-muted small mb-2 text-truncate">
+              <%= listings[i].title %>
+            </p>
+
+            <p class="price mb-0">
+              ₹ <%= listings[i].price.toLocaleString("en-IN") %>  
+              <span class="fw-normal text-muted"> night</span>
+              <i class="tax-info"> ~ 18% GST on total Price</i>
+            </p>
+
+            <a href="/listings/<%= listings[i]._id %>" class="btn btn-outline-danger w-100 mt-2">Check Out</a>
+          </div>
+
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+</div>
+

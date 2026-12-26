@@ -1,0 +1,110 @@
+  <% layout("/layouts/boilerplate") -%>
+
+  <!-- 📝 Form -->
+  <div class="container my-5">
+    <div class="card shadow-sm rounded-4 mx-auto" style="max-width: 600px;">
+      <div class="card-body p-4">
+
+        <h3 class="mb-4 fw-semibold text-center">Add a new stay</h3>
+
+        <form action="/listings" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+
+          <!-- Title -->
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input
+              type="text"
+              name="listing[title]"
+              class="form-control"
+              placeholder="Beautiful sea view apartment"
+              required
+            >
+            <div class="valid-feedback">Title looks Good</div>
+            <div class="invalid-feedback">bina title entry karegaa</div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea
+              name="listing[description]"
+              class="form-control"
+              rows="3"
+              placeholder="Describe your place..."
+              required
+            ></textarea>
+            <div class="valid-feedback">Description looks Good</div>
+            <div class="invalid-feedback">bina description entry karegaa</div>
+          </div>
+
+          <!-- Image URL -->
+          <div class="mb-3">
+  <label class="form-label">Upload Image</label>
+
+  <input
+    type="file"
+    name="listing[image]"
+    class="form-control"
+    accept="image/*"
+    required
+  >
+</div>
+
+          <!-- Price -->
+          <div class="mb-3">
+            <label class="form-label">Price (per night)</label>
+            <input
+              type="number"
+              name="listing[price]"
+              class="form-control"
+              min="0"
+              placeholder="₹ 2000"
+              required
+              >
+              <div class="valid-feedback">Price is Good</div>
+              <div class="invalid-feedback">bina price entry karegaa</div>
+          </div>
+
+          <!-- Location -->
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input
+              type="text"
+              name="listing[location]"
+              class="form-control"
+              placeholder="Mumbai"
+              required
+              >
+              <div class="valid-feedback">Location is Good</div>
+              <div class="invalid-feedback">bina location entry karegaa</div>
+          </div>
+
+          <!-- Country -->
+          <div class="mb-4">
+            <label class="form-label">Country</label>
+            <input
+              type="text"
+              name="listing[country]"
+              class="form-control"
+              placeholder="India"
+              required
+              >
+              <div class="valid-feedback">Country is Good</div>
+              <div class="invalid-feedback">bina country entry karegaa</div>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid">
+            <button class="btn btn-danger">
+              <i class="bi bi-plus-circle"></i> Add Listing
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+
+

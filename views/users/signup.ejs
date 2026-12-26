@@ -1,0 +1,72 @@
+<% layout("layouts/boilerplate") -%>
+<!-- 📝 Form -->
+
+<div class="container my-5">
+  <div class="card shadow-sm rounded-4 mx-auto" style="max-width: 600px;">
+    <div class="card-body p-4">
+
+      <h3 class="mb-4 fw-semibold text-center">Create a new account</h3>
+
+      <form action="/signup" method="POST" class="needs-validation" novalidate>
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Enter your username"
+            required
+            >
+        </div>
+        <div class="valid-feedback">Username looks good!</div>
+        <div class="invalid-feedback">Please enter a username.</div>
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter your email"
+            required
+            >   
+        </div>
+        <div class="valid-feedback">Email looks good!</div> 
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+
+            <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+                >       
+        </div>
+        <div class="valid-feedback">Password looks good!</div>  
+        <div class="invalid-feedback">Please enter a password.</div>
+        <!-- Confirm Password -->
+        <div class="mb-3">
+          <label class="form-label
+">Confirm Password</label>
+            <input
+                type="password"
+                name="confirmPassword"
+                class="form-control"
+                placeholder="Confirm your password"
+                required
+                >
+        </div>
+        <div class="valid-feedback">Passwords match!</div>  
+        <div class="invalid-feedback">Passwords do not match.</div>
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success">Sign Up</button>    
+        </div>
+        </form>
+    </div>
+  </div>

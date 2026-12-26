@@ -1,0 +1,300 @@
+
+body {
+  background-image: url('/images/bgimg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+/* Bring content above overlay */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+.listing-card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: #ffffff;
+}
+
+.listing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Force ALL text inside card to be white */
+.listing-card * {
+  color: #ffffff !important;
+}
+.listing-img {
+  height: 250px;
+  object-fit: cover;
+}
+.price {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+  .navbar {
+background: rgba(0, 0, 0, 0.6) !important;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+
+} 
+.navbar .navbar-brand,
+.navbar i,
+.navbar a {
+  color: #ec4141 !important;
+}
+
+.navbar a.btn {
+  border-color: #ff0000;
+  color: #ca2323;
+}
+
+.navbar a.btn:hover {
+  background: #ee0a0a;
+  color: #000000 !important;
+} 
+.container {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+#map {
+    height: 400px;
+    width: 90vh;
+    z-index: 1;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+
+.filter-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 0 30px;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    width: 100%;
+}
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual filter */
+.filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 75px;
+    padding: 10px 8px;
+    cursor: pointer;
+    color: #717171;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+/* Filter icons */
+.filter i,
+.filter svg {
+    font-size: 25px;
+    width: 27px;
+    height: 27px;
+}
+
+/* Filter labels */
+.filter p,
+.filter span {
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Hover effect */
+.filter:hover {
+    color: #222;
+    border-bottom: 2px solid #222;
+}
+
+/* Active filter */
+.filter.active {
+    color: #222;
+    border-bottom: 2px solid #222;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-main {
+        gap: 5px;
+    }
+
+    .filter-container {
+        padding: 0 10px;
+    }
+
+    .filters {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+}
+
+
+.tax-toggle {
+    flex-shrink: 0;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 0.5rem;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.tax-toggle label {
+    font-size: 0.85rem;
+}
+
+@media(max-width: 768px) {
+    .filter-main {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tax-toggle {
+        align-self: flex-start;
+    }
+}
+
+.tax-info{
+  display: none;
+}
+
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-switch .form-check-input {
+    width: 3.5em;
+    height: 1.7em;
+    cursor: pointer;
+    border-radius: 1em;
+    border: 1px solid #ccc;
+}
+
+.form-switch .form-check-label {
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+
+.search-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 25px auto;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 550px;
+    height: 55px;
+    padding: 5px 7px 5px 20px;
+    background: #fff;
+    border: 2px solid #222;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #222;
+    min-width: 0;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: #dc3545;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: #b02a37;
+    transform: scale(1.05);
+}
+
+@media (max-width: 576px) {
+    .search-bar {
+        max-width: 95%;
+    }
+}

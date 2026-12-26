@@ -1,0 +1,369 @@
+
+body {
+  background-image: url('/images/bgimg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+/* Bring content above overlay */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+.listing-card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: #ffffff;
+}
+
+.listing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Force ALL text inside card to be white */
+.listing-card * {
+  color: #ffffff !important;
+}
+.listing-img {
+  height: 250px;
+  object-fit: cover;
+}
+.price {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ==========================
+   MAIN NAVBAR
+========================== */
+
+.navbar {
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    min-height: 80px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ff4141 !important;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.navbar-brand i {
+    font-size: 25px;
+}
+
+.navbar .nav-link {
+    color: #eee !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px !important;
+    transition: 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ff4141 !important;
+}
+
+.navbar .search-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: auto;
+    max-width: 480px;
+    margin: 0 25px;
+}
+
+.navbar .search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 46px;
+    padding: 4px 5px 4px 20px;
+    background: #fff;
+    border: 1px solid #444;
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+
+.navbar .search-bar:focus-within {
+    border-color: #ff4141;
+    box-shadow: 0 0 0 4px rgba(255,65,65,0.15);
+}
+
+.navbar .search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #222;
+    font-size: 14px;
+}
+
+.navbar .search-input::placeholder {
+    color: #888;
+}
+
+.navbar .search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #dc3545;
+    color: white !important;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.navbar .search-btn i {
+    color: white !important;
+    font-size: 15px;
+}
+
+.navbar .search-btn:hover {
+    background: #a91e2c;
+    transform: scale(1.06);
+}
+
+.navbar .signup-btn {
+    background: #dc3545;
+    color: white !important;
+    border: 1px solid #dc3545;
+    border-radius: 25px;
+    padding: 9px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.navbar .signup-btn:hover {
+    background: transparent;
+    color: #ff4141 !important;
+}
+
+.navbar .logout-btn {
+    color: #ff4141 !important;
+}
+
+@media (max-width: 991px) {
+    .navbar .search-wrapper {
+        max-width: 100%;
+        margin: 15px 0;
+    }
+
+    .navbar .navbar-nav {
+        align-items: flex-start !important;
+    }
+
+    .navbar .navbar-collapse {
+        padding: 15px 5px;
+    }
+
+    .navbar .signup-btn {
+        display: inline-block;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 23px;
+    }
+
+    .navbar .search-wrapper {
+        margin: 12px 0;
+    }
+}
+
+
+.container {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+#map {
+    height: 400px;
+    width: 90vh;
+    z-index: 1;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+
+.filter-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 0 30px;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    width: 100%;
+}
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual filter */
+.filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 75px;
+    padding: 10px 8px;
+    cursor: pointer;
+    color: #717171;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+/* Filter icons */
+.filter i,
+.filter svg {
+    font-size: 25px;
+    width: 27px;
+    height: 27px;
+}
+
+/* Filter labels */
+.filter p,
+.filter span {
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Hover effect */
+.filter:hover {
+    color: #222;
+    border-bottom: 2px solid #222;
+}
+
+/* Active filter */
+.filter.active {
+    color: #222;
+    border-bottom: 2px solid #222;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-main {
+        gap: 5px;
+    }
+
+    .filter-container {
+        padding: 0 10px;
+    }
+
+    .filters {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+}
+
+
+.tax-toggle {
+    flex-shrink: 0;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 0.5rem;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.tax-toggle label {
+    font-size: 0.85rem;
+}
+
+@media(max-width: 768px) {
+    .filter-main {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tax-toggle {
+        align-self: flex-start;
+    }
+}
+
+.tax-info{
+  display: none;
+}
+
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-switch .form-check-input {
+    width: 3.5em;
+    height: 1.7em;
+    cursor: pointer;
+    border-radius: 1em;
+    border: 1px solid #ccc;
+}
+
+.form-switch .form-check-label {
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+
+/* Search bar styles are defined above, scoped to .navbar. */
