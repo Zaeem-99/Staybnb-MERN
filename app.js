@@ -35,7 +35,7 @@ app.use(methodOverride('_method'));
 
 const secret = process.env.SESSION_SECRET;
 const store =  MongoStore.create({
-    mongoUrl: process.env.ATLASDB_URL,
+   client: mongoose.connection.getClient(),
     touchAfter: 24 * 3600,
     crypto: { secret: secret }
   })
@@ -72,19 +72,7 @@ app.engine('ejs', require('ejs-mate'));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
-/* ------------------ DATABASE ------------------ */
 
-async function main() {
-    const atlasURL = process.env.ATLASDB_URL;
-
-    await mongoose.connect(atlasURL);
-
-    console.log("Connected to MongoDB Atlas");
-}
-
-main().catch(err => {
-    console.error("MongoDB connection error:", err);
-});
 /* ------------------ Middleware for validation ------------------ */
 app.use((req, res, next) => {
   res.locals.success = req.flash('success');
@@ -115,7 +103,23 @@ app.use((err, req, res, next) => {
 
 /* ------------------ SERVER ------------------ */
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
-});
+const PORT = process.env.PORT || 3000;
+
+async function startServer() {
+    try {
+        await mongoose.connect(process.env.ATLASDB_URL);
+
+        console.log("Connected to MongoDB Atlas");
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (err) {
+        console.error("MongoDB connection error:", err);
+        process.exit(1);
+    }
+}
+
+startServer();
 
