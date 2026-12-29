@@ -34,6 +34,8 @@ app.use(methodOverride('_method'));
 
 
 const secret = process.env.SESSION_SECRET;
+console.log("ATLASDB_URL exists:", !!process.env.ATLASDB_URL);
+console.log("SESSION_SECRET exists:", !!process.env.SESSION_SECRET);
 const store =  MongoStore.create({
    client: mongoose.connection.getClient(),
     touchAfter: 24 * 3600,
