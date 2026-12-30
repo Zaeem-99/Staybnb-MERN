@@ -34,15 +34,25 @@ app.use(methodOverride('_method'));
 
 
 const secret = process.env.SESSION_SECRET;
+const atlasURL = process.env.ATLASDB_URL;
 
-console.log("ATLASDB_URL exists:", !!process.env.ATLASDB_URL);
-console.log("SESSION_SECRET exists:", !!process.env.SESSION_SECRET);
+console.log("Atlas URL loaded:", Boolean(atlasURL));
+console.log("Atlas URL length:", atlasURL?.length);
 
-const store = MongoStore.create({
-    client: mongoose.connection.getClient(),
+const storeOptions = {
+    mongoUrl: atlasURL,
     touchAfter: 24 * 3600,
-    crypto: { secret: secret }
+    crypto: {
+        secret: secret
+    }
+};
+
+console.log("MongoStore options:", {
+    mongoUrlExists: Boolean(storeOptions.mongoUrl),
+    optionKeys: Object.keys(storeOptions)
 });
+
+const store = MongoStore.create(storeOptions);
 
 
 app.use(cookokieParser(secret));
